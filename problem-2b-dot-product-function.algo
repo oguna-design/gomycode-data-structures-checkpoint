@@ -1,0 +1,68 @@
+// ============== PROBLEM 2 (Q3): DOT PRODUCT, FUNCTION VERSION ==============
+// Same algorithm as 2a, but dot_product is now a FUNCTION.
+// A function RETURNS the answer, so there's no "VAR ps" parameter anymore.
+// ==========================================================================
+
+CONST
+    MAX : INTEGER := 100;    // biggest vector we can store
+
+
+// ======================== THE FUNCTION ========================
+// PARAMETERS: v1, v2, size → all passed BY VALUE
+// RETURNS: the dot product (a FLOAT)
+FUNCTION dot_product(v1 : ARRAY_OF FLOAT[MAX]; v2 : ARRAY_OF FLOAT[MAX]; size : INTEGER) : FLOAT
+VAR
+    i : INTEGER;
+    ps : FLOAT := 0;    // local running total
+BEGIN
+    // multiply matching positions, add them up
+    FOR i FROM 0 TO size - 1 STEP 1 DO
+        ps := ps + v1[i] * v2[i];
+    END_FOR
+
+    RETURN ps;    // send the answer back
+END
+END_FUNCTION
+
+
+// ==================== THE ALGORITHM (n pairs) ====================
+ALGORITHM orthogonal_vectors_function
+VAR
+    v1, v2 : ARRAY_OF FLOAT[MAX];    // the 2 vectors (arrays)
+    n : INTEGER;                     // how many pairs to check
+    size : INTEGER;                  // how many numbers in each vector
+    pair, i : INTEGER;               // loop counters
+    ps : FLOAT;                      // stores what the function returns
+BEGIN
+    Write("How many pairs of vectors?");
+    Read(n);
+
+    // -------- OUTER LOOP: one turn per pair --------
+    FOR pair FROM 1 TO n STEP 1 DO
+        Write("Pair ", pair, ": how many numbers in each vector?");
+        Read(size);
+
+        // -------- INNER LOOPS: read the 2 vectors --------
+        Write("Enter v1:");
+        FOR i FROM 0 TO size - 1 STEP 1 DO
+            Read(v1[i]);
+        END_FOR
+
+        Write("Enter v2:");
+        FOR i FROM 0 TO size - 1 STEP 1 DO
+            Read(v2[i]);
+        END_FOR
+
+        // -------- CALL THE FUNCTION --------
+        // THE CHANGE: the answer comes back with :=
+        // (2a: dot_product(v1, v2, size, ps);)
+        ps := dot_product(v1, v2, size);
+
+        // -------- ORTHOGONAL? --------
+        IF (ps = 0) THEN
+            Write("Pair ", pair, ": orthogonal (dot product = 0)");
+        ELSE
+            Write("Pair ", pair, ": NOT orthogonal (dot product = ", ps, ")");
+        END_IF
+    END_FOR
+END

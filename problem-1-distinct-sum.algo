@@ -1,0 +1,65 @@
+// ================= PROBLEM 1: SUM OF DISTINCT ELEMENTS =================
+// Adds up every element that is in ONE set only (not in both)
+// Example: [3, 1, 7, 9] and [2, 4, 1, 9, 3] → 7 + 2 + 4 = 13
+// ========================================================================
+
+ALGORITHM distinct_sum
+CONST
+    MAX : INTEGER := 100;    // biggest set we can store
+VAR
+    // THE 2 SETS (arrays) + how many elements each one holds
+    set1, set2 : ARRAY_OF INTEGER[MAX];
+    n1, n2 : INTEGER;
+
+    i, j : INTEGER;          // loop counters
+    found : BOOLEAN;         // is the element in the other set?
+    sum : INTEGER := 0;      // the answer starts at 0
+BEGIN
+    // -------- READ SET 1 --------
+    Write("How many elements in set 1?");
+    Read(n1);
+    FOR i FROM 0 TO n1 - 1 STEP 1 DO
+        Read(set1[i]);
+    END_FOR
+
+    // -------- READ SET 2 --------
+    Write("How many elements in set 2?");
+    Read(n2);
+    FOR i FROM 0 TO n2 - 1 STEP 1 DO
+        Read(set2[i]);
+    END_FOR
+
+    // -------- SET 1 → look for each element in set 2 --------
+    // nested loop: outer = set 1, inner = search set 2
+    FOR i FROM 0 TO n1 - 1 STEP 1 DO
+        found := FALSE;
+        FOR j FROM 0 TO n2 - 1 STEP 1 DO
+            IF (set1[i] = set2[j]) THEN
+                found := TRUE;
+            END_IF
+        END_FOR
+
+        // not in set 2 = distinct → add it
+        IF (NOT found) THEN
+            sum := sum + set1[i];
+        END_IF
+    END_FOR
+
+    // -------- SET 2 → look for each element in set 1 (vice versa) --------
+    FOR j FROM 0 TO n2 - 1 STEP 1 DO
+        found := FALSE;
+        FOR i FROM 0 TO n1 - 1 STEP 1 DO
+            IF (set2[j] = set1[i]) THEN
+                found := TRUE;
+            END_IF
+        END_FOR
+
+        // not in set 1 = distinct → add it
+        IF (NOT found) THEN
+            sum := sum + set2[j];
+        END_IF
+    END_FOR
+
+    // -------- RESULT --------
+    Write("Sum of distinct elements: ", sum);
+END
