@@ -101,8 +101,6 @@ Everything else in the algorithm stays the same.
 
 ## Test Cases
 
-I checked all of these against a JavaScript version of the same logic:
-
 **Problem 1**
 
 | Set 1 | Set 2 | Sum |
